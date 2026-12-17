@@ -1,87 +1,96 @@
-# NEARHELP — Universal Local Services Discovery & Booking Platform
+# 🛠️ NEARHELP — Every Service. Every Skill. Near You.
 
-**Slogan:** *Every Service. Every Skill. Near You.*  
-**Tagline:** *"Find People. Discover Skills. Get Services Done."*
+> *"Find People. Discover Skills. Get Services Done."*
 
-NearHelp is a production-oriented, full-stack, mobile-first PWA local services marketplace built with **React + TypeScript + Tailwind CSS + Framer Motion + Leaflet + Recharts** on the frontend, and **Python Flask + SQLAlchemy + PostgreSQL/SQLite** on the backend.
+[![Live 24/7 App](https://img.shields.io/badge/LIVE%2024%2F7%20APP-NEARHELP--MU--SEVEN.VERCEL.APP-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://nearhelp-mu-seven.vercel.app)
+[![React 19](https://img.shields.io/badge/REACT-19-0a192f?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript 5](https://img.shields.io/badge/TYPESCRIPT-5-2563eb?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS 4](https://img.shields.io/badge/TAILWIND-4.0-0ea5e9?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Python Flask](https://img.shields.io/badge/PYTHON%20FLASK-3.1-0d9488?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Neon Postgres](https://img.shields.io/badge/NEON-POSTGRES-16a34a?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
 
-## Core Capabilities
-
-1. **Open-Ended Dynamic Profession System**: Any legitimate worker, freelancer, tutor, technician, or business can register—even when their profession is not yet in the category catalog. Providers can submit custom professions, and Administrators can approve, reject (with reason), merge duplicates, rename, add subcategories, and publish synonyms/translations (`en`, `te`, `hi`).
-2. **Powerful Multilingual & Fuzzy Search Engine**: Supports profession names, skills, problem descriptions (*"My bathroom tap is leaking"*), typos (*"plumer"*), and local-language terms (Telugu `నల్లా`, Hindi `नल`) with Haversine distance filtering, interactive Leaflet map, and 10 sorting/filtering modes.
-3. **Request a Service Not Listed**: Customers can request missing professions with locality, urgency, and group request options. Admins view grouped demand analytics, and customers are notified automatically when a requested category is published.
-4. **Transparent 2% App Charge & Works Ledger**: Both **Service Provider** and **Service Seeker** profiles display total **No. of Works Done / Ordered Works** and a detailed ledger with **Date, Gross Price, 2% App Charge Deducted, and Net Amount**.
-5. **Real Email OTP Auth, Multi-User Isolation & Stay-Signed-In**: Supports 6-digit SMTP email OTP delivery + password auth, 30-day HTTP-only persistent sessions, and strict per-user onboarding & data isolation.
-6. **Dual-Tier Persistence Engine**: Server database (PostgreSQL in production via `DATABASE_URL` or persistent local SQLite) paired with user-scoped `localStorage` fallback & `/api/profile/sync` cross-module isolated hydration.
-7. **Privacy-Protected Contact & Verified Reviews**: Private residential addresses and phone numbers are never leaked in public APIs; phone/WhatsApp links unlock only under explicit consent or active bookings. Verified-booking reviews are strictly gated to completed bookings.
-8. **Auth-Gated NearHelp AI Assistant**: Enabled only after login, strictly grounded in live database records, with deterministic NLU fallback when external LLM API keys are unset.
+> 🌐 **Live 24/7 Website:** https://nearhelp-mu-seven.vercel.app  
+> NearHelp is deployed 24/7 on Vercel's global network with a persistent **Neon Postgres** cloud database and real-time email OTP verification delivered straight to your phone and desktop inbox!
 
 ---
 
-## Local Setup & Running
+## ✨ Features
 
-### 1. Environment Variables
-Copy `.env.example` to `.env` and fill in your values (especially `DATABASE_URL` for PostgreSQL and `SMTP_EMAIL` / `SMTP_APP_PASSWORD` for real inbox OTP emails).
-
-### 2. Backend (Python Flask)
-```powershell
-pip install -r requirements.txt
-python -m backend.run
-```
-The Flask API starts on `http://127.0.0.1:5000`.
-
-### 3. Frontend (React + Vite + TypeScript)
-```powershell
-npm install
-npm run dev
-```
-Open `http://localhost:5173`. Or run the included launcher script:
-```powershell
-.\start-nearhelp.ps1
-```
-
----
-
-## Automated Tests & Build Verification
-
-```powershell
-# Backend integration & security tests
-pytest -v
-
-# TypeScript type-check & production bundle
-npx tsc --noEmit
-npm run build
-```
+- 🤖 **Auth-Gated NearHelp AI Assistant:**
+  - Floating conversational AI assistant enabled after sign-in across all screens to match everyday problem descriptions (e.g., *"My bathroom tap is leaking"*, *"Need a Class 10 maths tutor"*) directly to real, registered local providers in the database—never fabricating providers, ratings, or prices.
+- 🔍 **Universal Fuzzy & Multilingual Search Engine:**
+  - Searches across profession names, skills, problem intents, common spelling mistakes (`"plumer"`), and local language terms in **English**, **Telugu (`తెలుగు`)**, and **Hindi (`हिन्दी`)** with voice search and 10 sorting/filtering modes.
+- 🧩 **Open-Ended Dynamic Profession System:**
+  - Any person providing any legitimate service can register—even if their profession is not in the initial catalog. Providers submit custom professions while Administrators approve, reject with reason, merge duplicates, and publish synonyms/translations.
+  - Includes **Request a Service Not Listed** for seekers with automatic demand grouping and notifications when a matching category or provider goes live.
+- 📍 **Location-Based Discovery & Interactive Maps:**
+  - Browser GPS geolocation, manual city/town/locality/PIN code search, adjustable radius (`1–50+ km`), Haversine distance calculation, and interactive **Leaflet** maps without exposing private residential addresses publicly.
+- 💼 **Works Done / Ordered Works Ledger & 2% Transparent App Charge:**
+  - Both **Service Provider** and **Service Seeker** profile sections display total **No. of Works Done / Ordered Works** along with every work's **Date**, **Gross Price**, **2% App Charge Deducted**, and **Net Amount**.
+- 📅 **Complete Booking, Multi-Quotation & Verified Review Lifecycle:**
+  - Broadcast service requests for competitive itemized estimates (labour + material + 2% fee breakdown), track bookings from Pending to Completed, reschedule/cancel, and publish **verified-booking reviews** strictly gated to completed bookings.
+- 📱 **Progressive Web App (PWA) & Mobile Installation:**
+  - Installable directly to Android/iOS home screens via Chrome/Safari without an app store, opening in standalone mode with native icon and Deep Navy / Teal theme colors.
+- 🔒 **30-Day Persistent Login & Multi-User Isolation:**
+  - Secure HTTP-only session cookies (`UserSession` in Postgres) paired with Dual-Tier persistence (`localStorage` + `/api/profile/sync`) keep users signed in across days/weeks while isolating every email's onboarding and personal data.
+- 🔐 **Real-Time Email OTP Authentication:**
+  - Live 6-digit OTP email delivery powered by **Gmail SMTP** with rate limiting, attempt throttling, and salted SHA-256 hashing.
+- 🛡️ **Privacy-First Contact & Admin Governance:**
+  - Provider phone/WhatsApp links stay protected until explicit consent or qualifying booking; includes QR-code provider business cards, in-platform messaging, callback requests, data export, account deletion, and a full Admin Control Panel with audit logs and Recharts analytics.
+- 🌓 **Dark / Light Mode & Premium Gradient UI:**
+  - Sleek responsive interface with Deep Navy + Teal accents, dark/light theme toggle, and smooth hover/touch color-gradient highlights.
 
 ---
 
-## Deployment to Vercel & GitHub
+## 🛠️ Tech Stack
 
-1. Push this repository to GitHub:
+- **Frontend:** React 19 + Vite, TypeScript 5
+- **Styling:** Tailwind CSS v4, Framer Motion
+- **Icons & Maps:** Lucide React, Leaflet (OpenStreetMap), QRCode.react
+- **Charts:** Recharts
+- **Backend:** Python Flask 3.1, SQLAlchemy 2.0, bcrypt
+- **Database:** Persistent Cloud **Neon Postgres** (`psycopg`) + SQLite fallback for local tests
+- **Email Delivery:** Real-time Gmail SMTP (`smtplib` with TLS)
+- **Hosting:** Vercel Global Network (24/7 Uptime)
+
+---
+
+## 🚀 Live Access & Quick Start
+
+### 🌐 Access Live (No Installation Needed)
+Visit **https://nearhelp-mu-seven.vercel.app** from any phone, tablet, or PC.
+
+### Local Development
+1. **Clone the repository:**
    ```bash
-   git init
-   git add .
-   git commit -m "Initial NearHelp full-stack platform"
-   git branch -M main
-   git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/<REPO_NAME>.git
-   git push -u origin main
+   git clone https://github.com/sriramganapuram702-beep/nearhelp.git
+   cd nearhelp
    ```
-2. Import the repository in **Vercel** (or run `vercel --prod`). `vercel.json` automatically builds the Vite SPA (`dist/`) and deploys the Python Flask API at `/api/index.py`.
-3. Configure Vercel Environment Variables:
-   - `DATABASE_URL` (PostgreSQL connection string, e.g. Neon / Supabase / Vercel Postgres)
-   - `SECRET_KEY` and `JWT_SECRET_KEY`
-   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_EMAIL`, `SMTP_APP_PASSWORD`
-   - `NEARHELP_DEV_OTP_FALLBACK=false` (recommended once SMTP is configured)
-   - `COOKIE_SECURE=true`
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env` and add your `DATABASE_URL` (optional locally—defaults to SQLite) and Gmail SMTP credentials (`SMTP_EMAIL`, `SMTP_APP_PASSWORD`).
+3. **Install dependencies:**
+   ```bash
+   npm install
+   pip install -r requirements.txt
+   ```
+4. **Run backend & frontend:**
+   ```bash
+   # Terminal 1 (Flask API on port 5000)
+   python -m backend.run
+
+   # Terminal 2 (Vite React on port 5173)
+   npm run dev
+   ```
+   *(Or run `.\start-nearhelp.ps1` on Windows PowerShell.)*
+5. **Run verification tests & production build:**
+   ```bash
+   pytest -v
+   npx tsc --noEmit
+   npm run build
+   ```
 
 ---
 
-## Administrator Setup & Backup Guidance
-
-- Default seeded Admin account (change password immediately in production):
-  - **Email:** `admin@nearhelp.in`
-  - **Password:** `NearHelpAdmin@2026`
-- **Demo Showcase Accounts** (clearly marked `Demo Showcase` in UI):
-  - Seeker: `customer.demo@nearhelp.in` / `DemoCustomer@2026`
-  - Provider: `ramesh.plumber.demo@nearhelp.in` / `DemoProvider@2026`
-- **Backup & Recovery**: Enable daily automated snapshots on your managed PostgreSQL provider (`pg_dump --format=custom nearhelp > nearhelp_backup.dump`) and store encrypted backups off-site.
+## 📚 Additional Documentation
+- [REST API Reference](docs/API.md)
+- [Deployment, Backup & Admin Guide](docs/DEPLOYMENT_AND_ADMIN.md)
