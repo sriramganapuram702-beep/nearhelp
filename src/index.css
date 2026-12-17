@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --nh-navy: #0a192f;
+  --nh-navy-light: #132c4f;
+  --nh-teal: #0d9488;
+  --nh-teal-bright: #14b8a6;
+  --nh-surface: #ffffff;
+  --nh-bg: #f4f7fb;
+  --nh-text: #0f172a;
+}
+
+.dark {
+  --nh-surface: #111c33;
+  --nh-bg: #07101f;
+  --nh-text: #f1f5f9;
+}
+
+body {
+  background-color: var(--nh-bg);
+  color: var(--nh-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Smooth premium color-gradient highlights on hover & touch */
+.nh-gradient-btn {
+  background-image: linear-gradient(135deg, #0a192f 0%, #0f4c6c 48%, #0d9488 100%);
+  background-size: 180% 180%;
+  background-position: 0% 50%;
+  transition: background-position 0.35s ease, transform 0.18s ease, box-shadow 0.25s ease;
+}
+
+.nh-gradient-btn:hover,
+.nh-gradient-btn:active {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px rgba(13, 148, 136, 0.45);
+}
+
+.nh-option-card {
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.nh-option-card:hover,
+.nh-option-card:active {
+  transform: translateY(-2px);
+  border-color: rgba(20, 184, 166, 0.55);
+  box-shadow: 0 12px 26px -10px rgba(13, 148, 136, 0.25);
+  background-image: linear-gradient(135deg, rgba(13, 148, 136, 0.06), rgba(10, 25, 47, 0.04));
+}
+
+.dark .nh-option-card:hover,
+.dark .nh-option-card:active {
+  background-image: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(15, 42, 74, 0.25));
+}
+
+/* Leaflet dark/light safety */
+.leaflet-container {
+  z-index: 1;
+  border-radius: 1rem;
+}

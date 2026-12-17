@@ -1,0 +1,11 @@
+node_modules
+dist
+instance
+.pytest_cache
+__pycache__
+**/__pycache__
+*.pyc
+.env
+.env.local
+backend/tests
+start-nearhelp.ps1
