@@ -41,10 +41,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserSessionData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [language, setLanguageState] = useState<LanguageCode>(() => {
-    const saved = localStorage.getItem('nearhelp_lang');
-    return saved === 'te' || saved === 'hi' ? saved : 'en';
-  });
+  const [language, setLanguageState] = useState<LanguageCode>('en');
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('nearhelp_theme');
     return saved === 'dark' ? 'dark' : 'light';
@@ -117,9 +114,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const applyUserHydration = useCallback((u: UserSessionData) => {
     setUser(u);
-    if (u.preferred_language && (u.preferred_language === 'en' || u.preferred_language === 'te' || u.preferred_language === 'hi')) {
-      setLanguageState(u.preferred_language);
-    }
+    localStorage.removeItem('nearhelp_lang');
     // Dual-tier fallback persistence scoped strictly by user.id
     saveUserScopedState(u.id, 'profile_snapshot', u);
     if (u.customer_profile?.city) {
