@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { UI_TEXT } from '../i18n/translations';
-import { LanguageCode } from '../types';
 
 export type PageRoute =
   | 'home'
@@ -46,7 +45,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenAuth, onOpenMissingRequest }) => {
-  const { user, language, setLanguage, theme, toggleTheme, logout } = useAuth();
+  const { user, language, theme, toggleTheme, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const t = UI_TEXT[language];
@@ -131,18 +130,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenA
               Install App
             </button>
           )}
-
-          {/* Language Switcher */}
-          <select
-            aria-label="Select language"
-            value={language}
-            onChange={(e) => setLanguage(e.target.value as LanguageCode)}
-            className="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-500"
-          >
-            <option value="en">EN</option>
-            <option value="te">తెలుగు</option>
-            <option value="hi">हिन्दी</option>
-          </select>
 
           {/* Theme Toggle */}
           <button
